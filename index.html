@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sumi — Living ASCII Portrait</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: #050505;
+      color: #f4f4f5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #stage {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas {
+      display: block;
+      max-width: 100vw;
+      max-height: 92vh;
+    }
+
+    .hud {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 15, 18, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      z-index: 20;
+      max-width: 96vw;
+    }
+
+    .hud button, .hud label {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .hud button:hover, .hud label:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hud .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f4f4f5;
+      font-size: 12px;
+    }
+
+    .hud input[type="file"] { display: none; }
+
+    .easter-note {
+      position: fixed;
+      pointer-events: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(10, 10, 14, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      font-size: 12px;
+      line-height: 1.4;
+      max-width: 240px;
+      opacity: 0;
+      transform: translate(-50%, -120%);
+      transition: opacity 0.25s ease;
+      z-index: 30;
+    }
+
+    .easter-note.visible { opacity: 1; }
+    .easter-note strong { display: block; font-size: 11px; opacity: 0.7; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="asciiCanvas"></canvas>
+  </div>
+
+  <div id="easterNote" class="easter-note">
+    <strong id="easterTitle"></strong>
+    <span id="easterText"></span>
+  </div>
+
+  <div class="hud">
+    <button id="audioToggle" type="button">Play Music</button>
+    <label for="audioFile">Pick Audio</label>
+    <input id="audioFile" type="file" accept="audio/*" />
+    <span class="badge">Happy Birthday Sumi</span>
+    <button id="camToggle" type="button">Live Cam</button>
+    <span style="opacity: 0.72;">Hold to peek · Hover dots</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
